@@ -17,47 +17,43 @@ COPY rootfs /
 
 # Needs to be redefined inside the FROM statement to be set for RUN commands
 ARG BUILD_ARCH
-# Get go2rtc binary
-RUN \
-    case "${BUILD_ARCH}" in \
-        "aarch64") go2rtc_suffix='arm64' ;; \
-        "armhf") go2rtc_suffix='armv6' ;; \
-        "armv7") go2rtc_suffix='arm' ;; \
-        *) go2rtc_suffix=${BUILD_ARCH} ;; \
-    esac \
-    && curl -L https://github.com/AlexxIT/go2rtc/releases/download/v1.9.9/go2rtc_linux_${go2rtc_suffix} --output /bin/go2rtc \
-    && chmod +x /bin/go2rtc \
-    # Verify go2rtc can be executed
-    && go2rtc --version
 
-# Install uv
-RUN pip3 install uv==0.8.9
+# Fetch go2rtc and install uv in a single layer
+RUN set -eux; \
+    case "${BUILD_ARCH}" in \
+      aarch64) go2rtc_suffix='arm64' ;; \
+      armhf)   go2rtc_suffix='armv6' ;; \
+      armv7)   go2rtc_suffix='arm' ;; \
+      *)       go2rtc_suffix="${BUILD_ARCH}" ;; \
+    esac; \
+    curl -L "https://github.com/AlexxIT/go2rtc/releases/download/v1.9.9/go2rtc_linux_${go2rtc_suffix}" -o /bin/go2rtc; \
+    chmod +x /bin/go2rtc; \
+    go2rtc --version; \
+    pip3 install "uv==0.8.9"
 
 WORKDIR /usr/src
 
-## Setup Home Assistant Core dependencies
-COPY requirements.txt homeassistant/
-COPY homeassistant/package_constraints.txt homeassistant/homeassistant/
-RUN \
-    uv pip install \
-        --no-build \
-        -r homeassistant/requirements.txt
+# Copy dependency descriptors together to maximize cache hits
+COPY requirements.txt \
+     requirements_all.txt \
+     home_assistant_frontend-* \
+     home_assistant_intents-* \
+     homeassistant/package_constraints.txt \
+     homeassistant/
 
-COPY requirements_all.txt home_assistant_frontend-* home_assistant_intents-* homeassistant/
-RUN \
-    if ls homeassistant/home_assistant_*.whl 1> /dev/null 2>&1; then \
+# Install dependencies (requirements and optional wheel) in one layer
+RUN set -eux; \
+    uv pip install --no-build -r homeassistant/requirements.txt; \
+    if ls homeassistant/home_assistant_*.whl 1>/dev/null 2>&1; then \
         uv pip install homeassistant/home_assistant_*.whl; \
-    fi \
-    && uv pip install \
-        --no-build \
-        -r homeassistant/requirements_all.txt
+    fi; \
+    uv pip install --no-build -r homeassistant/requirements_all.txt
 
-## Setup Home Assistant Core
+# Copy source and finalize setup in one layer
 COPY . homeassistant/
-RUN \
-    uv pip install \
-        -e ./homeassistant \
-    && python3 -m compileall \
-        homeassistant/homeassistant
+RUN set -eux; \
+    uv pip install -e ./homeassistant; \
+    python3 -m compileall homeassistant/homeassistant
 
 WORKDIR /config
+
