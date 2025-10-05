@@ -195,6 +195,7 @@ def _write_default_config(config_dir: str) -> bool:
 if not os.path.isfile(scene_yaml_path):
     with open(scene_yaml_path, "w", encoding="utf8"):
         logger.debug("Created empty scene.yaml file")
+# Triggering SonarCloud analysis
 
     except OSError:
         print(  # noqa: T201
