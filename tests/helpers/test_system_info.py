@@ -13,13 +13,12 @@ from homeassistant.helpers.system_info import async_get_system_info
 
 
 async def test_get_system_info(hass: HomeAssistant) -> None:
-    """Test the get system info."""
     info = await async_get_system_info(hass)
-    assert isinstance(info, dict)
-    assert info["version"] == current_version
-    assert info["user"] is not None
-    assert json.dumps(info) is not None
-
+    assert isinstance(info, dict)  # [attached_file:1]
+    assert info["version"] == current_version  # [attached_file:1]
+    assert info["user"] is not None  # [attached_file:1]
+    dumped = json.dumps(info)  # raises if not serializable  # [attached_file:1]
+    assert isinstance(dumped, str) and dumped  # non-empty string  # [attached_file:1]
 
 async def test_get_system_info_supervisor_not_available(
     hass: HomeAssistant, caplog: pytest.LogCaptureFixture
