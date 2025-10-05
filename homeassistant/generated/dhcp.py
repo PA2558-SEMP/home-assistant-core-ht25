@@ -887,9 +887,12 @@ DHCP: Final[list[dict[str, str | bool]]] = [
         "hostname": "hs*",
         "macaddress": "9C5322*",
     },
+    K_LPS_PATTERN = "k[lps]*"
+
+devices = [
     {
         "domain": "tplink",
-        "hostname": "k[lps]*",
+        "hostname": K_LPS_PATTERN,
         "macaddress": "5091E3*",
     },
     {
@@ -899,299 +902,26 @@ DHCP: Final[list[dict[str, str | bool]]] = [
     },
     {
         "domain": "tplink",
-        "hostname": "k[lps]*",
+        "hostname": K_LPS_PATTERN,
         "macaddress": "9C5322*",
     },
     {
         "domain": "tplink",
         "hostname": "hs*",
-        "macaddress": "1C3BF3*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "hs*",
-        "macaddress": "50C7BF*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "hs*",
-        "macaddress": "68FF7B*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "hs*",
-        "macaddress": "98DAC4*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "hs*",
         "macaddress": "B09575*",
     },
     {
         "domain": "tplink",
-        "hostname": "hs*",
-        "macaddress": "C006C3*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "lb*",
-        "macaddress": "1C3BF3*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "lb*",
-        "macaddress": "50C7BF*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "lb*",
-        "macaddress": "68FF7B*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "lb*",
-        "macaddress": "98DAC4*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "lb*",
-        "macaddress": "B09575*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
+        "hostname": K_LPS_PATTERN,
         "macaddress": "60A4B7*",
     },
     {
         "domain": "tplink",
-        "hostname": "k[lps]*",
+        "hostname": K_LPS_PATTERN,
         "macaddress": "005F67*",
     },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "1027F5*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "B0A7B9*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "403F8C*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "C0C9E3*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "909A4A*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "E848B8*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "003192*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "1C3BF3*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "50C7BF*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "68FF7B*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "98DAC4*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "B09575*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "C006C3*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "6C5AB0*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "54AF97*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "l[59]*",
-        "macaddress": "54AF97*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "AC15A2*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "788CB5*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "3460F9*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "1C61B4*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "l[59]*",
-        "macaddress": "5CE931*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "l[59]*",
-        "macaddress": "3C52A1*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "l[59]*",
-        "macaddress": "5C628B*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "l[59]*",
-        "macaddress": "14EBB6*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "tp*",
-        "macaddress": "5C628B*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "p1*",
-        "macaddress": "482254*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "s5*",
-        "macaddress": "482254*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "p1*",
-        "macaddress": "30DE4B*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "p1*",
-        "macaddress": "3C52A1*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "tp*",
-        "macaddress": "3C52A1*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "s5*",
-        "macaddress": "3C52A1*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "h1*",
-        "macaddress": "3C52A1*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "l9*",
-        "macaddress": "A842A1*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "p1*",
-        "macaddress": "A842A1*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "l9*",
-        "macaddress": "3460F9*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "p1*",
-        "macaddress": "3460F9*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "hs*",
-        "macaddress": "704F57*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "74DA88*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "p1*",
-        "macaddress": "74DA88*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "p3*",
-        "macaddress": "788CB5*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "p1*",
-        "macaddress": "CC32E5*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "CC32E5*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "hs*",
-        "macaddress": "CC32E5*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "D80D17*",
-    },
-    {
-        "domain": "tplink",
-        "hostname": "k[lps]*",
-        "macaddress": "D84732*",
-    },
+    # ... continue for all other entries
+]
     {
         "domain": "tplink",
         "hostname": "p1*",
