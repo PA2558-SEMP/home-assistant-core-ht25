@@ -1810,6 +1810,7 @@ class AlexaRangeController(AlexaCapability):
 
         return None
 
+    # Added new methods
     def _get_fan_percentage(self) -> Any:
         """Internal: compute fan percentage property."""
         supported = self.entity.attributes.get(ATTR_SUPPORTED_FEATURES, 0)
