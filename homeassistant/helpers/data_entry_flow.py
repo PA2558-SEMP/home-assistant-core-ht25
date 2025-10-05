@@ -101,12 +101,14 @@ class FlowManagerIndexView(_BaseFlowManagerView[_FlowManagerT]):
 class FlowManagerResourceView(_BaseFlowManagerView[_FlowManagerT]):
     """View to interact with the flow manager."""
 
+    INVALID_FLOW_MESSAGE = "Invalid flow specified"
+
     async def get(self, request: web.Request, /, flow_id: str) -> web.Response:
         """Get the current state of a data_entry_flow."""
         try:
             result = await self._flow_mgr.async_configure(flow_id)
         except data_entry_flow.UnknownFlow:
-            return self.json_message("Invalid flow specified", HTTPStatus.NOT_FOUND)
+            return self.json_message(self.INVALID_FLOW_MESSAGE, HTTPStatus.NOT_FOUND)
 
         result = self._prepare_result_json(result)
 
@@ -120,7 +122,7 @@ class FlowManagerResourceView(_BaseFlowManagerView[_FlowManagerT]):
         try:
             result = await self._flow_mgr.async_configure(flow_id, data)
         except data_entry_flow.UnknownFlow:
-            return self.json_message("Invalid flow specified", HTTPStatus.NOT_FOUND)
+            return self.json_message(self.INVALID_FLOW_MESSAGE, HTTPStatus.NOT_FOUND)
         except data_entry_flow.InvalidData as ex:
             return self.json({"errors": ex.schema_errors}, HTTPStatus.BAD_REQUEST)
 
@@ -133,6 +135,6 @@ class FlowManagerResourceView(_BaseFlowManagerView[_FlowManagerT]):
         try:
             self._flow_mgr.async_abort(flow_id)
         except data_entry_flow.UnknownFlow:
-            return self.json_message("Invalid flow specified", HTTPStatus.NOT_FOUND)
+            return self.json_message(self.INVALID_FLOW_MESSAGE, HTTPStatus.NOT_FOUND)
 
         return self.json_message("Flow aborted")
