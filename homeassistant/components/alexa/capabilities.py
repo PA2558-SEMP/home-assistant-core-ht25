@@ -1784,10 +1784,7 @@ class AlexaRangeController(AlexaCapability):
 
         # Fan speed percentage
         if self.instance == f"{fan.DOMAIN}.{fan.ATTR_PERCENTAGE}":
-            supported = self.entity.attributes.get(ATTR_SUPPORTED_FEATURES, 0)
-            if supported and fan.FanEntityFeature.SET_SPEED:
-                return self.entity.attributes.get(fan.ATTR_PERCENTAGE)
-            return 100 if self.entity.state == fan.STATE_ON else 0
+            return self._get_fan_percentage()
 
         # Humidifier target humidity
         if self.instance == f"{humidifier.DOMAIN}.{humidifier.ATTR_HUMIDITY}":
@@ -1815,6 +1812,13 @@ class AlexaRangeController(AlexaCapability):
             return self.entity.attributes.get(valve.ATTR_CURRENT_POSITION)
 
         return None
+    
+    def _get_fan_percentage(self) -> Any:
+        """Internal: compute fan percentage property."""
+        supported = self.entity.attributes.get(ATTR_SUPPORTED_FEATURES, 0)
+        if supported and fan.FanEntityFeature.SET_SPEED:
+            return self.entity.attributes.get(fan.ATTR_PERCENTAGE)
+        return 100 if self.entity.state == fan.STATE_ON else 0
 
     def configuration(self) -> dict[str, Any] | None:
         """Return configuration with presetResources."""
