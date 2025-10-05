@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable, Coroutine
 import dataclasses
 import datetime
-from typing import Any
+from typing import Any, Optional
 
 from homeassistant.const import EntityCategory
 from homeassistant.util import dt as dt_util
@@ -373,39 +373,51 @@ _TAPO_EVENT_TEMPLATES: dict[str, Event] = {
 @PARSERS.register("tns1:RuleEngine/CellMotionDetector/TpSmartEvent")
 @PARSERS.register("tns1:RuleEngine/PeopleDetector/People")
 @PARSERS.register("tns1:RuleEngine/TPSmartEventDetector/TPSmartEvent")
-async def async_parse_tplink_detector(uid: str, msg) -> Event | None:
-    """Handle parsing tplink smart event messages.
+async def async_parse_tplink_detector(uid: str, msg) -> Optional["Event"]:
+    """
+    Handle parsing tplink smart event messages.
 
-    Topic: tns1:RuleEngine/CellMotionDetector/Intrusion
-    Topic: tns1:RuleEngine/CellMotionDetector/LineCross
-    Topic: tns1:RuleEngine/CellMotionDetector/People
-    Topic: tns1:RuleEngine/CellMotionDetector/Tamper
-    Topic: tns1:RuleEngine/CellMotionDetector/TpSmartEvent
-    Topic: tns1:RuleEngine/PeopleDetector/People
-    Topic: tns1:RuleEngine/TPSmartEventDetector/TPSmartEvent
+    Topics handled:
+        - tns1:RuleEngine/CellMotionDetector/Intrusion
+        - tns1:RuleEngine/CellMotionDetector/LineCross
+        - tns1:RuleEngine/CellMotionDetector/People
+        - tns1:RuleEngine/CellMotionDetector/Tamper
+        - tns1:RuleEngine/CellMotionDetector/TpSmartEvent
+        - tns1:RuleEngine/PeopleDetector/People
+        - tns1:RuleEngine/TPSmartEventDetector/TPSmartEvent
     """
     video_source = ""
     video_analytics = ""
     rule = ""
-    topic, payload = extract_message(msg)
-    for source in payload.Source.SimpleItem:
-        if source.Name == "VideoSourceConfigurationToken":
-            video_source = _normalize_video_source(source.Value)
-        if source.Name == "VideoAnalyticsConfigurationToken":
-            video_analytics = source.Value
-        if source.Name == "Rule":
-            rule = source.Value
 
-    for item in payload.Data.SimpleItem:
-        event_template = _TAPO_EVENT_TEMPLATES.get(item.Name, None)
+    # Extract topic and payload safely
+    topic, payload = extract_message(msg)
+    if payload is None:
+        return None
+
+    # Parse source information safely
+    for source in getattr(payload, "Source", {}).get("SimpleItem", []):
+        name = getattr(source, "Name", "")
+        value = getattr(source, "Value", "")
+        if name == "VideoSourceConfigurationToken":
+            video_source = _normalize_video_source(value)
+        elif name == "VideoAnalyticsConfigurationToken":
+            video_analytics = value
+        elif name == "Rule":
+            rule = value
+
+    # Parse event data
+    for item in getattr(getattr(payload, "Data", {}), "SimpleItem", []):
+        name = getattr(item, "Name", None)
+        value = getattr(item, "Value", "")
+        event_template = _TAPO_EVENT_TEMPLATES.get(name)
         if event_template is None:
             continue
 
-        return dataclasses.replace(
-            event_template,
-            uid=f"{uid}_{topic}_{video_source}_{video_analytics}_{rule}",
-            value=item.Value == "true",
-        )
+        event_uid = f"{uid}_{topic}_{video_source}_{video_analytics}_{rule}"
+        event_value = str(value).lower() == "true"
+
+        return dataclasses.replace(event_template, uid=event_uid, value=event_value)
 
     return None
 
