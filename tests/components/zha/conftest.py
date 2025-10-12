@@ -54,7 +54,25 @@ def globally_load_quirks():
 
 class _FakeApp(ControllerApplication):
     async def add_endpoint(self, descriptor: zdo_t.SimpleDescriptor):
-        pass
+         """
+        This async method is for adding an endpoint to a Zigbee device.
+
+        This method intentionally has a empty implementation because:
+            - `_FakeApp` is a mock subclass of `zigpy.application.ControllerApplication`
+              used exclusively in unit/integration tests for Home Assistant’s ZHA component.
+            - The real `ControllerApplication.add_endpoint()` would create and register
+              a Zigbee endpoint based on the `SimpleDescriptor` (including profile ID,
+              clusters, and device type).
+            - In this testing context, we do not want to perform real Zigbee network
+              communication, modify the device registry, or require an active coordinator.
+            - This test uses `_FakeApp` and only need the interface to exist so that
+              code under test can `await app.add_endpoint(descriptor)` without error.
+
+        Overall, this method is a placeholder to satisfy interface compatibility
+        with the production `ControllerApplication`, but it performs no operation
+        because Zigbee endpoint handling is out of scope for isolated ZHA tests.
+        """       
+    pass
 
     async def connect(self):
         pass
