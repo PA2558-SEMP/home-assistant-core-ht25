@@ -28,6 +28,7 @@ from .typing import XiaomiMiioConfigEntry
 _LOGGER = logging.getLogger(__name__)
 
 DEFAULT_NAME = "Xiaomi Miio Air Quality Monitor"
+LOG_NEW_STATE = "Got new state: %s"
 
 ATTR_CO2E = "carbon_dioxide_equivalent"
 ATTR_TVOC = "total_volatile_organic_compounds"
@@ -69,7 +70,7 @@ class AirMonitorB1(XiaomiMiioEntity, AirQualityEntity):
         """Fetch state from the miio device."""
         try:
             state = await self.hass.async_add_executor_job(self._device.status)
-            _LOGGER.debug("Got new state: %s", state)
+            _LOGGER.debug(LOG_NEW_STATE, state)
             self._carbon_dioxide_equivalent = state.co2e
             self._particulate_matter_2_5 = round(state.pm25, 1)
             self._total_volatile_organic_compounds = round(state.tvoc, 3)
@@ -134,7 +135,7 @@ class AirMonitorS1(AirMonitorB1):
         """Fetch state from the miio device."""
         try:
             state = await self.hass.async_add_executor_job(self._device.status)
-            _LOGGER.debug("Got new state: %s", state)
+            _LOGGER.debug(LOG_NEW_STATE, state)
             self._carbon_dioxide = state.co2
             self._particulate_matter_2_5 = state.pm25
             self._total_volatile_organic_compounds = state.tvoc
@@ -154,7 +155,7 @@ class AirMonitorV1(AirMonitorB1):
         """Fetch state from the miio device."""
         try:
             state = await self.hass.async_add_executor_job(self._device.status)
-            _LOGGER.debug("Got new state: %s", state)
+            _LOGGER.debug(LOG_NEW_STATE, state)
             self._air_quality_index = state.aqi
             self._attr_available = True
         except DeviceException as ex:
@@ -191,7 +192,7 @@ class AirMonitorCGDN1(XiaomiMiioEntity, AirQualityEntity):
         """Fetch state from the miio device."""
         try:
             state = await self.hass.async_add_executor_job(self._device.status)
-            _LOGGER.debug("Got new state: %s", state)
+            _LOGGER.debug(Got new state: %s, state)
             self._carbon_dioxide = state.co2
             self._particulate_matter_2_5 = round(state.pm25, 1)
             self._particulate_matter_10 = round(state.pm10, 1)
