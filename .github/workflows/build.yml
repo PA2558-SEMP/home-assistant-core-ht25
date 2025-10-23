@@ -1,21 +1,22 @@
-name: SonarCloud Scan
+name: SonarCloud Analysis
 
 on:
-  push:
-    branches:
-      - hue_lights_new
   pull_request:
     types: [opened, synchronize, reopened]
+  push:
+    branches:
+      - main
+      - master
+      - develop
 
 jobs:
   sonarqube:
-    name: SonarCloud Analysis
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 0  # Required for PR analysis
 
       - name: Set up Python
         uses: actions/setup-python@v4
@@ -28,7 +29,12 @@ jobs:
           pip install -r requirements.txt || echo "No requirements.txt file"
 
       - name: Run SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v6
+        uses: SonarSource/sonarcloud-github-action@v2
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: https://sonarcloud.io
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=psathwikaa
+            -Dsonar.projectKey=psathwikaa_home-assistant-core-ht25-manual
+            -Dsonar.python.version=3.10
