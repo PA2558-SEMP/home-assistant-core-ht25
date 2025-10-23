@@ -7,7 +7,7 @@ on:
     branches:
       - main
       - master
-      - develop
+      - hue_lights_new
 
 jobs:
   sonarqube:
@@ -32,7 +32,7 @@ jobs:
         uses: SonarSource/sonarcloud-github-action@v2
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        
         with:
           args: >
             -Dsonar.organization=psathwikaa
