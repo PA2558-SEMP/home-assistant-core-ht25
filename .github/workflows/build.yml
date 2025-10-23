@@ -36,5 +36,5 @@ jobs:
         with:
           args: >
             -Dsonar.organization=psathwikaa
-            -Dsonar.projectKey=psathwikaa_home-assistant-core-ht25-manual
+            -Dsonar.projectKey=psathwikaa_home-assistant-core-ht252
             -Dsonar.python.version=3.10
