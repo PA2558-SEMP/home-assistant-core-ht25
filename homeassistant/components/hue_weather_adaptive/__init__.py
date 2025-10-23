@@ -1,7 +1,7 @@
 import logging
-from datetime import datetime, timedelta
-from homeassistant.core import HomeAssistant, ServiceCall, callback
-from homeassistant.helpers.event import async_track_time_interval, async_track_state_change
+from datetime import datetime, timedelta # pyright: ignore[reportShadowedImports]
+from homeassistant.core import HomeAssistant, ServiceCall, callback # type: ignore
+from homeassistant.helpers.event import async_track_time_interval, async_track_state_change # pyright: ignore[reportMissingImports]
 
 _LOGGER = logging.getLogger(__name__)
 DOMAIN = "hue_weather_adaptive"
