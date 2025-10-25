@@ -35,6 +35,9 @@ SONOS_SHARE = "share"
 SONOS_OTHER_ITEM = "other items"
 SONOS_AUDIO_BOOK = "audio book"
 
+# Added constants to replace duplicated string literals for A:ALBUMARTIST/
+SONOS_ALBUM_ARTIST_PREFIX = "A:ALBUMARTIST/"
+
 MEDIA_TYPE_DIRECTORY = MediaClass.DIRECTORY
 
 SONOS_STATE_PLAYING = "PLAYING"

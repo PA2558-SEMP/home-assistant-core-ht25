@@ -37,6 +37,8 @@ from .const import (
     SONOS_TO_MEDIA_TYPES,
     SONOS_TRACKS,
     SONOS_TYPES_MAPPING,
+    # New constants to avoid duplication
+    SONOS_ALBUM_ARTIST_PREFIX
 )
 from .exception import UnknownMediaType
 from .favorites import SonosFavorites
@@ -249,7 +251,7 @@ def build_item_response(
         and media[0].item_class == "object.item.audioItem.musicTrack"
     ):
         idstring = payload["idstring"]
-        if idstring.startswith("A:ALBUMARTIST/"):
+        if idstring.startswith(SONOS_ALBUM_ARTIST_PREFIX):
             search_type = SONOS_ALBUM_ARTIST
         elif idstring.startswith("A:ALBUM/"):
             search_type = SONOS_ALBUM
@@ -378,7 +380,7 @@ async def root_payload(
             children.extend(item.children)
         else:
             children.append(item)
-    except media_source.BrowseError:
+    except BrowseError:
         pass
 
     if len(children) == 1:
@@ -582,7 +584,7 @@ def get_media(
         )
 
     if not item_id.startswith("A:ALBUM") and search_type == SONOS_ALBUM:
-        item_id = "A:ALBUMARTIST/" + "/".join(item_id.split("/")[2:])
+        item_id = SONOS_ALBUM_ARTIST_PREFIX + "/".join(item_id.split("/")[2:])
 
     if item_id.startswith("A:ALBUM/") or search_type == "tracks":
         search_term = urllib.parse.unquote(item_id.split("/")[-1])
